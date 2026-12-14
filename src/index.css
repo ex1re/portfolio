@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@1,500&family=Pinyon+Script&family=Tenor+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Tenor+Sans&display=swap');
 @import "tailwindcss";
 
 /* Helvetica sets the tone for headings and body copy. It isn't a webfont — it's
@@ -59,20 +59,11 @@ body {
   font-family: 'Pinyon Script', cursive;
 }
 
-/* The nav and the few words you press. A plain upright sans, but one whose
-   strokes swell and thin a little, which is the thread back to the logo's pen
-   that Helvetica doesn't have. It comes in one weight only. */
+/* The nav, the few words you press, and the poem. A plain upright sans, but one
+   whose strokes swell and thin a little, which is the thread back to the logo's
+   pen that Helvetica doesn't have. It comes in one weight only. */
 .font-nav {
   font-family: 'Tenor Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-/* The poem's, and only the poem's: an italic that keeps the slope and ball
-   terminals of the logo's roundhand. Menus were tried in it and read as too
-   ornate. Medium, because the hairlines thin out in light type on black. */
-.font-hand {
-  font-family: 'Baskervville', Baskerville, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 500;
 }
 
 /* For a photograph whose own margins are black, sitting on a black page. The
