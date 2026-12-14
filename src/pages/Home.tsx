@@ -86,13 +86,14 @@ export default function Home() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             <CityCrossfade top="San Francisco" bottom="Los Angeles" />
-            {/* The coordinates of each, in the order they're read above. They
-                hold one line at every width — a wrapped pair reads as four
+            {/* One landmark in each city rather than its centre: Salesforce
+                Tower, then Universal Studios, in the order they're read above.
+                They hold one line at every width — a wrapped pair reads as four
                 numbers rather than two places — so the tracking and size come
                 in a step where the column is narrowest. */}
             <div className="mt-5 flex justify-between gap-4 text-[10px] uppercase tracking-[0.08em] text-neutral-500 sm:gap-8 sm:text-[11px] sm:tracking-[0.12em]">
-              <span className="whitespace-nowrap">37.7749° N, 122.4194° W</span>
-              <span className="whitespace-nowrap">34.0522° N, 118.2437° W</span>
+              <span className="whitespace-nowrap">37.7899° N, 122.3969° W</span>
+              <span className="whitespace-nowrap">34.1381° N, 118.3535° W</span>
             </div>
           </motion.div>
           <motion.p

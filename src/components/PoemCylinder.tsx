@@ -10,6 +10,8 @@ const MODEL_URL = '/models/text-cylinder.glb'
 
 const TEXTURE_WIDTH = 2048
 const INK = '#e7e5e4'
+/** The face of `.font-hand`, spelled out because a canvas can't take a class. */
+const poemFont = (size: number) => `italic 500 ${size}px Baskervville, Baskerville, serif`
 /** Marks the poem's line breaks, and the only place a row may end. */
 const SEPARATOR = ' · '
 /** Opacity of the far wall, matching the model's `text_ink_reverse` material. */
@@ -52,7 +54,7 @@ function usePoemTexture(text: string, circumference: number, height: number) {
       const tokens = text.split(' ')
 
       const wrap = (size: number) => {
-        ctx.font = `${size}px "Instrument Serif", serif`
+        ctx.font = poemFont(size)
         const rows: string[] = []
         let start = 0
 
@@ -89,7 +91,7 @@ function usePoemTexture(text: string, circumference: number, height: number) {
       }
 
       const lineHeight = canvas.height / (lines.length + 1)
-      ctx.font = `${fontSize}px "Instrument Serif", serif`
+      ctx.font = poemFont(fontSize)
       ctx.fillStyle = INK
       ctx.textAlign = 'left'
       ctx.textBaseline = 'middle'
@@ -155,8 +157,10 @@ function usePoemTexture(text: string, circumference: number, height: number) {
       setTexture(tex)
     }
 
-    // Painting before the webfont resolves would bake the fallback face in.
-    if (document.fonts?.ready) document.fonts.ready.then(paint)
+    // Painting before the webfont resolves would bake the fallback face in. The
+    // face is asked for by name: `fonts.ready` only waits for faces something on
+    // the page has already requested, and a canvas doesn't count until it draws.
+    if (document.fonts?.load) document.fonts.load(poemFont(48), text).then(paint, paint)
     else paint()
 
     return () => {
@@ -271,7 +275,7 @@ function Orbit({ onGrab }: { onGrab: () => void }) {
 /** Shown where WebGL isn't available, so the verse still reads. */
 function PoemFallback({ text }: { text: string }) {
   return (
-    <p className="font-serif flex h-full items-center text-center text-lg leading-relaxed text-neutral-400">
+    <p className="font-hand flex h-full items-center text-center text-lg leading-relaxed text-neutral-400">
       {text}
     </p>
   )

@@ -36,7 +36,7 @@ export default function Nav() {
               to={link.to}
               end={link.to === '/'}
               className={({ isActive }) =>
-                `font-nav text-sm transition-colors ${
+                `font-hand text-[17px] leading-5 transition-colors ${
                   isActive ? 'text-neutral-100' : 'text-neutral-500 hover:text-neutral-200'
                 }`
               }
@@ -74,7 +74,7 @@ export default function Nav() {
                   end={link.to === '/'}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `font-nav text-lg ${isActive ? 'text-neutral-100' : 'text-neutral-500'}`
+                    `font-hand text-2xl ${isActive ? 'text-neutral-100' : 'text-neutral-500'}`
                   }
                 >
                   {link.label}

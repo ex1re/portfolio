@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Space+Grotesk:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@1,400;1,500&family=Pinyon+Script&display=swap');
 @import "tailwindcss";
 
 /* Helvetica sets the tone for headings and body copy. It isn't a webfont — it's
@@ -59,12 +59,18 @@ body {
   font-family: 'Pinyon Script', cursive;
 }
 
-.font-nav {
-  font-family: 'Space Grotesk', sans-serif;
-}
+/* The site's second voice, beside Helvetica: the rooms in the nav, the few words
+   you press, and the poem. Baskerville was a writing master before he cut type,
+   and his italic keeps the pen's slope and its ball terminals — the same hand as
+   the logo, at a size it can be read.
 
-.font-serif {
-  font-family: 'Instrument Serif', serif;
+   Italic is the only style loaded, so the class sets it. Medium, because the
+   hairlines thin out in light type on black. Figures stay in Helvetica: these
+   are old-style, and "11" reads as a Roman two. */
+.font-hand {
+  font-family: 'Baskervville', Baskerville, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 500;
 }
 
 /* For a photograph whose own margins are black, sitting on a black page. The

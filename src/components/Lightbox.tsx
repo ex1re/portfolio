@@ -262,10 +262,10 @@ export default function Lightbox({ photos, index, onClose, onNavigate }: Lightbo
           <button
             type="button"
             onClick={onClose}
-            className="font-nav absolute top-6 right-6 text-sm text-neutral-400 hover:text-neutral-100"
+            className="font-hand absolute top-6 right-6 text-[17px] text-neutral-400 hover:text-neutral-100"
             aria-label="Close"
           >
-            close ✕
+            close <span className="font-sans text-sm not-italic">✕</span>
           </button>
 
           <button
@@ -351,7 +351,7 @@ export default function Lightbox({ photos, index, onClose, onNavigate }: Lightbo
             →
           </button>
 
-          <span className="font-nav absolute bottom-6 text-xs text-neutral-500">
+          <span className="absolute bottom-6 text-xs tabular-nums text-neutral-500">
             {/* A photograph is showing here, so there is an index — but the
                 types can't see that the two go together. The fallback never
                 appears: the closing fade replays the last rendered tree rather

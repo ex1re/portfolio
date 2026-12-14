@@ -140,8 +140,11 @@ with a 4s backstop for browsers where WebGL never arrives.
 ## Typefaces
 
 Helvetica (`--font-sans`, with Arial as the metric-compatible fallback) for
-titles and body; Pinyon Script for the logo; Space Grotesk for the nav;
-Instrument Serif for the poem on the cylinder.
+titles, body and all figures; Pinyon Script for the logo; Baskervville Italic
+(`.font-hand`) for the nav, the lightbox's close, the store button and the poem
+on the cylinder, where `poemFont` repeats the class because a canvas can't take
+one. Its figures are old-style and "11" reads as "II", and it has no arrows or
+crosses, so both of those are set in Helvetica beside it.
 
 ## Verifying changes in the preview pane
 
