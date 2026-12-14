@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
 import SelectionPhoto from '../components/SelectionPhoto'
-import useHoverIntent from '../hooks/useHoverIntent'
 import useMediaQuery from '../hooks/useMediaQuery'
 import { projects } from '../data/projects'
 import { collections } from '../data/collections'
@@ -79,7 +78,7 @@ const layoutCompact = [
 export default function Work() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   /**
-   * The pile's paint order, bottom to top, as indexes into `projects`.
+   * How high each photo lies in the pile, by its index in `projects`.
    *
    * A photo you touch goes to the top and stays there; everything else keeps
    * its place relative to the rest. Before, depth was `index + 1` with the
@@ -87,15 +86,19 @@ export default function Work() {
    * one straight back to where the page first put it — through photos it had
    * been lying on top of, while it was still enlarged and straightened. Like a
    * real pile, the order now only changes when you pick something up.
+   *
+   * Heights only ever go up, and nobody else's moves when a photo is raised.
+   * That's what lets a photo leave a copy of itself at its old height while it
+   * surfaces: the place it came from still means the same thing.
    */
-  const [stack, setStack] = useState(() => projects.map((_, i) => i))
+  const [heights, setHeights] = useState(() => projects.map((_, i) => i + 1))
   const activate = useCallback((i: number) => {
     setActiveIndex(i)
-    setStack((order) =>
-      order[order.length - 1] === i ? order : [...order.filter((n) => n !== i), i],
-    )
+    setHeights((current) => {
+      const top = Math.max(...current)
+      return current[i] === top ? current : current.map((h, n) => (n === i ? top + 1 : h))
+    })
   }, [])
-  const hoverIntent = useHoverIntent(activate)
   const compact = useMediaQuery(COMPACT_QUERY)
   const slots = compact ? layoutCompact : layout
 
@@ -133,18 +136,19 @@ export default function Work() {
             width of the page, and their cards land near 600px there. The pile
             is held where its largest photograph stays under that, so the two
             sections keep their order — the collections are the doors into the
-            work and read as the larger of the two. */}
-        <div
-          {...hoverIntent}
-          className="relative mx-auto aspect-square w-full max-w-5xl sm:aspect-[4/3] lg:aspect-[16/9] lg:max-w-6xl xl:max-w-7xl 3xl:max-w-[96rem] 4xl:max-w-[104rem]"
-        >
+            work and read as the larger of the two.
+
+            `z-10` makes the frame a stacking context of its own. The heights
+            inside climb for as long as someone plays with the pile, and would
+            otherwise end up over the header. */}
+        <div className="relative z-10 mx-auto aspect-square w-full max-w-5xl sm:aspect-[4/3] lg:aspect-[16/9] lg:max-w-6xl xl:max-w-7xl 3xl:max-w-[96rem] 4xl:max-w-[104rem]">
           {projects.map((project, i) => (
             <SelectionPhoto
               key={project.slug}
               project={project}
               placement={slots[i % slots.length]}
               index={i}
-              depth={stack.indexOf(i) + 1}
+              height={heights[i]}
               isActive={activeIndex === i}
               onActivate={() => activate(i)}
               constraints={dragConstraints}

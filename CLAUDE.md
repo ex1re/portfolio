@@ -56,14 +56,15 @@ over "Enter the garden".
 ## The garden pile
 
 `layout` in `src/pages/Work.tsx` is per-slot `left`/`top`/`width`/`rotate` in
-percent. Paint order starts as DOM order, but it's a `stack` in state: a photo
-you pick up moves to the top and stays there, and the rest keep their relative
-order — so nothing drops back through the photo it was lying on.
+percent. Paint order starts as DOM order and then lives in `heights`: a photo you
+hover, press or drag goes to the top and stays there, and nobody else's height
+moves — so nothing drops back through the photo it was lying on.
 
-A cursor picks a photo by *settling* on it (`useHoverIntent`), and a finger by
-holding. Don't go back to `onPointerEnter`: a sweep fires it on every photo it
-crosses, a rising photo fires it on its neighbour under a still cursor, and on a
-phone it fires for every scroll that starts on the pile.
+**Each photo is drawn twice.** A z-index can't be animated, and the one-frame
+snap from under to over read as photos clipping through each other. A raised
+photo fades in at its new height while a copy holds its old one, both on the same
+motion values. Delaying the lift until the cursor rests was tried instead and
+rejected as frozen; photos react immediately.
 
 Two things are easy to get wrong:
 
