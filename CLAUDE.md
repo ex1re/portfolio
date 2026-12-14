@@ -141,9 +141,10 @@ with a 4s backstop for browsers where WebGL never arrives.
 
 Helvetica (`--font-sans`, with Arial as the metric-compatible fallback) for
 titles, body and all figures; Pinyon Script for the logo; Tenor Sans
-(`.font-nav`) for the nav, the lightbox's close, the store button and the poem on
-the cylinder, where `poemFont` repeats the class because a canvas can't take one.
-An italic serif was tried for all of these and rejected as too cursive.
+(`.font-nav`) for the nav, the lightbox's close and the store button;
+Baskervville Italic (`.font-hand`) for the poem on the cylinder and nothing else,
+where `poemFont` repeats the class because a canvas can't take one. The italic
+was tried on the menus and rejected as too cursive.
 
 ## Verifying changes in the preview pane
 

@@ -10,8 +10,8 @@ const MODEL_URL = '/models/text-cylinder.glb'
 
 const TEXTURE_WIDTH = 2048
 const INK = '#e7e5e4'
-/** The face of `.font-nav`, spelled out because a canvas can't take a class. */
-const poemFont = (size: number) => `${size}px "Tenor Sans", Helvetica, Arial, sans-serif`
+/** The face of `.font-hand`, spelled out because a canvas can't take a class. */
+const poemFont = (size: number) => `italic 500 ${size}px Baskervville, Baskerville, serif`
 /** Marks the poem's line breaks, and the only place a row may end. */
 const SEPARATOR = ' · '
 /** Opacity of the far wall, matching the model's `text_ink_reverse` material. */
@@ -275,7 +275,7 @@ function Orbit({ onGrab }: { onGrab: () => void }) {
 /** Shown where WebGL isn't available, so the verse still reads. */
 function PoemFallback({ text }: { text: string }) {
   return (
-    <p className="font-nav flex h-full items-center text-center text-lg leading-relaxed text-neutral-400">
+    <p className="font-hand flex h-full items-center text-center text-lg leading-relaxed text-neutral-400">
       {text}
     </p>
   )

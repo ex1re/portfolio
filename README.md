@@ -69,7 +69,7 @@ can't adapt, so they sit on a light disc that reads either way.
 
 The verse on the office page is the exported `text-cylinder` model, rendered with
 three.js. Its geometry is UV-mapped, so the poem is painted to a canvas in
-Tenor Sans and bound as the texture — the words are yours rather than the
+Baskervville Italic and bound as the texture — the words are yours rather than the
 exporter's baked-in placeholder copy. Drag to turn it, scroll to zoom; it
 turntables on its own until you touch it, and holds still under
 `prefers-reduced-motion`.
