@@ -201,6 +201,18 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
       }
     },
     {
+      "id": "abstractions/DSCF1006.JPG",
+      "src": "/photos/previews/collections/abstractions/DSCF1006.webp",
+      "fullSrc": "/photos/collections/abstractions/DSCF1006.JPG",
+      "width": 2400,
+      "height": 1600,
+      "settings": {
+        "iso": "160",
+        "aperture": "8",
+        "shutter": "1/500"
+      }
+    },
+    {
       "id": "abstractions/DSCF1442.JPG",
       "src": "/photos/previews/collections/abstractions/DSCF1442.webp",
       "fullSrc": "/photos/collections/abstractions/DSCF1442.JPG",
@@ -246,6 +258,18 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
         "iso": "250",
         "aperture": "5.6",
         "shutter": "1/50"
+      }
+    },
+    {
+      "id": "abstractions/DSCF2598.jpg",
+      "src": "/photos/previews/collections/abstractions/DSCF2598.webp",
+      "fullSrc": "/photos/collections/abstractions/DSCF2598.jpg",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "125",
+        "aperture": "4",
+        "shutter": "1/200"
       }
     },
     {
@@ -354,6 +378,30 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
       }
     },
     {
+      "id": "constructions/DSCF1106.JPG",
+      "src": "/photos/previews/collections/constructions/DSCF1106.webp",
+      "fullSrc": "/photos/collections/constructions/DSCF1106.JPG",
+      "width": 2400,
+      "height": 1599,
+      "settings": {
+        "iso": "160",
+        "aperture": "9",
+        "shutter": "1/640"
+      }
+    },
+    {
+      "id": "constructions/DSCF1292.JPG",
+      "src": "/photos/previews/collections/constructions/DSCF1292.webp",
+      "fullSrc": "/photos/collections/constructions/DSCF1292.JPG",
+      "width": 2400,
+      "height": 1600,
+      "settings": {
+        "iso": "160",
+        "aperture": "9",
+        "shutter": "1/500"
+      }
+    },
+    {
       "id": "constructions/DSCF1306.JPG",
       "src": "/photos/previews/collections/constructions/DSCF1306.webp",
       "fullSrc": "/photos/collections/constructions/DSCF1306.JPG",
@@ -450,18 +498,6 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
       }
     },
     {
-      "id": "constructions/DSCF2394.JPG",
-      "src": "/photos/previews/collections/constructions/DSCF2394.webp",
-      "fullSrc": "/photos/collections/constructions/DSCF2394.JPG",
-      "width": 1600,
-      "height": 2400,
-      "settings": {
-        "iso": "5000",
-        "aperture": "2",
-        "shutter": "1/60"
-      }
-    },
-    {
       "id": "constructions/DSCF2960.JPG",
       "src": "/photos/previews/collections/constructions/DSCF2960.webp",
       "fullSrc": "/photos/collections/constructions/DSCF2960.JPG",
@@ -520,123 +556,6 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
         "aperture": "1.5",
         "shutter": "1/367"
       }
-    }
-  ],
-  "landscape": [
-    {
-      "id": "landscape/01-DSCF2497.JPG",
-      "src": "/photos/previews/collections/landscape/01-DSCF2497.webp",
-      "fullSrc": "/photos/collections/landscape/01-DSCF2497.JPG",
-      "width": 2400,
-      "height": 1600,
-      "settings": {
-        "iso": "160",
-        "aperture": "2",
-        "shutter": "1/500"
-      }
-    },
-    {
-      "id": "landscape/DSCF0269.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF0269.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF0269.JPG",
-      "width": 2400,
-      "height": 1675,
-      "settings": {
-        "iso": "250",
-        "aperture": "8",
-        "shutter": "1/200"
-      }
-    },
-    {
-      "id": "landscape/DSCF1683.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF1683.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF1683.JPG",
-      "width": 1600,
-      "height": 2400,
-      "settings": {
-        "iso": "500",
-        "aperture": "3.2",
-        "shutter": "1/500"
-      }
-    },
-    {
-      "id": "landscape/DSCF1690.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF1690.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF1690.JPG",
-      "width": 1600,
-      "height": 2400,
-      "settings": {
-        "iso": "640",
-        "aperture": "2",
-        "shutter": "1/500"
-      }
-    },
-    {
-      "id": "landscape/DSCF2574.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF2574.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF2574.JPG",
-      "width": 1600,
-      "height": 2400,
-      "settings": {
-        "iso": "125",
-        "aperture": "5",
-        "shutter": "1/400"
-      }
-    },
-    {
-      "id": "landscape/DSCF2626.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF2626.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF2626.JPG",
-      "width": 1600,
-      "height": 2400,
-      "settings": {
-        "iso": "200",
-        "aperture": "2",
-        "shutter": "1/2"
-      }
-    },
-    {
-      "id": "landscape/DSCF2723.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF2723.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF2723.JPG",
-      "width": 2400,
-      "height": 1600,
-      "settings": {
-        "iso": "1000",
-        "aperture": "2",
-        "shutter": "1/20"
-      }
-    },
-    {
-      "id": "landscape/DSCF2815.JPG",
-      "src": "/photos/previews/collections/landscape/DSCF2815.webp",
-      "fullSrc": "/photos/collections/landscape/DSCF2815.JPG",
-      "width": 2400,
-      "height": 1600,
-      "settings": {
-        "iso": "125",
-        "aperture": "8",
-        "shutter": "1/340"
-      }
-    },
-    {
-      "id": "landscape/IMG_0625.jpeg",
-      "src": "/photos/previews/collections/landscape/IMG_0625.webp",
-      "fullSrc": "/photos/collections/landscape/IMG_0625.jpeg",
-      "width": 2400,
-      "height": 1800,
-      "settings": {
-        "iso": "64",
-        "aperture": "2.8",
-        "shutter": "1/99"
-      }
-    },
-    {
-      "id": "landscape/IMG_2266.jpeg",
-      "src": "/photos/previews/collections/landscape/IMG_2266.webp",
-      "fullSrc": "/photos/collections/landscape/IMG_2266.jpeg",
-      "width": 2400,
-      "height": 1862
     }
   ],
   "people": [
@@ -797,6 +716,18 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
       }
     },
     {
+      "id": "people/DSCF1168.JPG",
+      "src": "/photos/previews/collections/people/DSCF1168.webp",
+      "fullSrc": "/photos/collections/people/DSCF1168.JPG",
+      "width": 2400,
+      "height": 1350,
+      "settings": {
+        "iso": "160",
+        "aperture": "6.4",
+        "shutter": "1/500"
+      }
+    },
+    {
       "id": "people/DSCF1804.JPG",
       "src": "/photos/previews/collections/people/DSCF1804.webp",
       "fullSrc": "/photos/collections/people/DSCF1804.JPG",
@@ -903,6 +834,135 @@ export const collectionFiles: Record<string, CollectionPhotoFile[]> = {
         "aperture": "1.8",
         "shutter": "1/939"
       }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scenes/01-DSCF2497.JPG",
+      "src": "/photos/previews/collections/scenes/01-DSCF2497.webp",
+      "fullSrc": "/photos/collections/scenes/01-DSCF2497.JPG",
+      "width": 2400,
+      "height": 1600,
+      "settings": {
+        "iso": "160",
+        "aperture": "2",
+        "shutter": "1/500"
+      }
+    },
+    {
+      "id": "scenes/DSCF0269.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF0269.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF0269.JPG",
+      "width": 2400,
+      "height": 1675,
+      "settings": {
+        "iso": "250",
+        "aperture": "8",
+        "shutter": "1/200"
+      }
+    },
+    {
+      "id": "scenes/DSCF1683.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF1683.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF1683.JPG",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "500",
+        "aperture": "3.2",
+        "shutter": "1/500"
+      }
+    },
+    {
+      "id": "scenes/DSCF1690.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF1690.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF1690.JPG",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "640",
+        "aperture": "2",
+        "shutter": "1/500"
+      }
+    },
+    {
+      "id": "scenes/DSCF2502.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF2502.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF2502.JPG",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "160",
+        "aperture": "2",
+        "shutter": "1/640"
+      }
+    },
+    {
+      "id": "scenes/DSCF2574.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF2574.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF2574.JPG",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "125",
+        "aperture": "5",
+        "shutter": "1/400"
+      }
+    },
+    {
+      "id": "scenes/DSCF2728.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF2728.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF2728.JPG",
+      "width": 2400,
+      "height": 1600,
+      "settings": {
+        "iso": "500",
+        "aperture": "2",
+        "shutter": "1/3"
+      }
+    },
+    {
+      "id": "scenes/DSCF2815.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF2815.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF2815.JPG",
+      "width": 2400,
+      "height": 1600,
+      "settings": {
+        "iso": "125",
+        "aperture": "8",
+        "shutter": "1/340"
+      }
+    },
+    {
+      "id": "scenes/DSCF3091.JPG",
+      "src": "/photos/previews/collections/scenes/DSCF3091.webp",
+      "fullSrc": "/photos/collections/scenes/DSCF3091.JPG",
+      "width": 1600,
+      "height": 2400,
+      "settings": {
+        "iso": "125",
+        "aperture": "4",
+        "shutter": "1/2000"
+      }
+    },
+    {
+      "id": "scenes/IMG_0405.jpeg",
+      "src": "/photos/previews/collections/scenes/IMG_0405.webp",
+      "fullSrc": "/photos/collections/scenes/IMG_0405.jpeg",
+      "width": 2400,
+      "height": 1817,
+      "settings": {
+        "iso": "50",
+        "aperture": "2.8",
+        "shutter": "1/1422"
+      }
+    },
+    {
+      "id": "scenes/IMG_2266.jpeg",
+      "src": "/photos/previews/collections/scenes/IMG_2266.webp",
+      "fullSrc": "/photos/collections/scenes/IMG_2266.jpeg",
+      "width": 2400,
+      "height": 1862
     }
   ]
 }

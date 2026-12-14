@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import Nav from './components/Nav'
 import BottomGlow from './components/BottomGlow'
@@ -17,6 +17,8 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/garden" element={<Work />} />
+        {/* Renamed to scenes; the old address was already out in the world. */}
+        <Route path="/garden/collections/landscape" element={<Navigate to="/garden/collections/scenes" replace />} />
         <Route path="/garden/collections/:slug" element={<CollectionDetail />} />
         <Route path="/garden/:slug" element={<Project />} />
         <Route path="/office" element={<About />} />

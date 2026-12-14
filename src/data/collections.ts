@@ -35,9 +35,9 @@ export const collections: Collection[] = [
     ],
   },
   {
-    slug: 'landscape',
+    slug: 'scenes',
     title: '景',
-    description: 'Landscape',
+    description: 'Scenes',
     color: 'from-sky-900 to-neutral-900',
     placeholders: [
       { id: 'la-1', color: 'from-sky-800 to-neutral-900', aspect: 1.5 },
