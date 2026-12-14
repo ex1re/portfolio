@@ -56,7 +56,9 @@ over "Enter the garden".
 ## The garden pile
 
 `layout` in `src/pages/Work.tsx` is per-slot `left`/`top`/`width`/`rotate` in
-percent, and `zIndex` is DOM order (`index + 1`), so later entries paint on top.
+percent. Paint order starts as DOM order, but it's a `stack` in state: a photo
+you hover, press or drag moves to the top and stays there, and the rest keep
+their relative order — so nothing drops back through the photo it was lying on.
 
 Two things are easy to get wrong:
 
@@ -77,9 +79,8 @@ you move one by hand, check what it buries.
 
 To measure the real thing, hit-test the rendered pile — sample points inside each
 card's rotated rect and ask `document.elementFromPoint` what's on top.
-**Reload first.** Clicking a photo sets `activeIndex`, which lifts it to
-`z-index: 50`, and a stale active card will make a neighbour look 30% buried when
-it isn't.
+**Reload first.** Every hover reorders the stack until the page reloads, so a
+pile you've already touched is no longer the searched arrangement.
 
 ## The monitor tiers start at 120rem, and that number is load-bearing
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
@@ -77,6 +77,23 @@ const layoutCompact = [
 
 export default function Work() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  /**
+   * The pile's paint order, bottom to top, as indexes into `projects`.
+   *
+   * A photo you touch goes to the top and stays there; everything else keeps
+   * its place relative to the rest. Before, depth was `index + 1` with the
+   * active photo lifted to 50, so moving on to another photo dropped the last
+   * one straight back to where the page first put it — through photos it had
+   * been lying on top of, while it was still enlarged and straightened. Like a
+   * real pile, the order now only changes when you pick something up.
+   */
+  const [stack, setStack] = useState(() => projects.map((_, i) => i))
+  const activate = useCallback((i: number) => {
+    setActiveIndex(i)
+    setStack((order) =>
+      order[order.length - 1] === i ? order : [...order.filter((n) => n !== i), i],
+    )
+  }, [])
   const compact = useMediaQuery(COMPACT_QUERY)
   const slots = compact ? layoutCompact : layout
 
@@ -122,8 +139,9 @@ export default function Work() {
               project={project}
               placement={slots[i % slots.length]}
               index={i}
+              depth={stack.indexOf(i) + 1}
               isActive={activeIndex === i}
-              onActivate={() => setActiveIndex(i)}
+              onActivate={() => activate(i)}
               constraints={dragConstraints}
             />
           ))}

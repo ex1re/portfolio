@@ -16,6 +16,8 @@ interface SelectionPhotoProps {
   project: Project
   placement: PhotoPlacement
   index: number
+  /** Place in the pile's paint order, 1 at the bottom. */
+  depth: number
   isActive: boolean
   onActivate: () => void
   constraints: { left: number; right: number; top: number; bottom: number }
@@ -41,6 +43,7 @@ export default function SelectionPhoto({
   project,
   placement,
   index,
+  depth,
   isActive,
   onActivate,
   constraints,
@@ -184,15 +187,23 @@ export default function SelectionPhoto({
         opacity: 1,
         scale: isActive ? 1.1 : 1,
         rotate: isActive ? 0 : placement.rotate,
-        zIndex: isActive ? 50 : index + 1,
+        // The pile's own order rather than a lift for whichever is active:
+        // the photo you touch is already at the top of it, and the one you
+        // touched before stays just beneath instead of dropping back through
+        // everything it was lying on.
+        zIndex: depth,
       }}
       // Picking a photo up should still feel immediate, so this stays quicker
       // than the hover transition below.
       whileDrag={{ scale: 1.14, zIndex: 60, transition: { duration: 0.15, ease: 'easeOut' } }}
       transition={{
-        // Surfacing and sinking are eased rather than snapped, so moving the
-        // cursor across the pile doesn't read as photos popping.
-        default: { duration: 1.5, ease: [0.22, 1, 0.36, 1] },
+        // A spring rather than a timed ease. Sweeping the cursor across the
+        // pile interrupts these constantly, and a tween restarts each time
+        // from a standstill — the photo jolted every time it changed its mind.
+        // A spring carries the speed it already had into the new target.
+        // Damping 26 against stiffness 170 is critically damped: it settles in
+        // about two thirds of a second and never overshoots into a wobble.
+        default: { type: 'spring', stiffness: 170, damping: 26, mass: 1 },
         // Stacking order has to change at once: interpolating it would walk the
         // photo up through its neighbours instead of lifting it clear.
         zIndex: { duration: 0 },
@@ -218,7 +229,10 @@ export default function SelectionPhoto({
         className="no-callout group block cursor-grab bg-neutral-400 p-1.5 shadow-xl shadow-black/60 select-none active:cursor-grabbing"
       >
         <PhotoImage photo={photo} loading={index < 4 ? 'eager' : 'lazy'}>
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pt-8 pb-2 opacity-0 transition-opacity group-hover:opacity-100">
+          {/* Fades and rises together over half a second, so the caption
+              arrives with the photo lifting rather than blinking on ahead of
+              it. */}
+          <div className="absolute inset-x-0 bottom-0 translate-y-1 bg-gradient-to-t from-black/80 to-transparent px-3 pt-8 pb-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
             <h2 className="text-sm text-neutral-100">{project.title}</h2>
             <span className="text-xs text-neutral-300">{project.year}</span>
           </div>
