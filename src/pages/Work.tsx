@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
 import SiteFooter from '../components/SiteFooter'
 import SelectionPhoto from '../components/SelectionPhoto'
+import useHoverIntent from '../hooks/useHoverIntent'
 import useMediaQuery from '../hooks/useMediaQuery'
 import { projects } from '../data/projects'
 import { collections } from '../data/collections'
@@ -94,6 +95,7 @@ export default function Work() {
       order[order.length - 1] === i ? order : [...order.filter((n) => n !== i), i],
     )
   }, [])
+  const hoverIntent = useHoverIntent(activate)
   const compact = useMediaQuery(COMPACT_QUERY)
   const slots = compact ? layoutCompact : layout
 
@@ -132,7 +134,10 @@ export default function Work() {
             is held where its largest photograph stays under that, so the two
             sections keep their order — the collections are the doors into the
             work and read as the larger of the two. */}
-        <div className="relative mx-auto aspect-square w-full max-w-5xl sm:aspect-[4/3] lg:aspect-[16/9] lg:max-w-6xl xl:max-w-7xl 3xl:max-w-[96rem] 4xl:max-w-[104rem]">
+        <div
+          {...hoverIntent}
+          className="relative mx-auto aspect-square w-full max-w-5xl sm:aspect-[4/3] lg:aspect-[16/9] lg:max-w-6xl xl:max-w-7xl 3xl:max-w-[96rem] 4xl:max-w-[104rem]"
+        >
           {projects.map((project, i) => (
             <SelectionPhoto
               key={project.slug}

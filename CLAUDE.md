@@ -57,8 +57,13 @@ over "Enter the garden".
 
 `layout` in `src/pages/Work.tsx` is per-slot `left`/`top`/`width`/`rotate` in
 percent. Paint order starts as DOM order, but it's a `stack` in state: a photo
-you hover, press or drag moves to the top and stays there, and the rest keep
-their relative order — so nothing drops back through the photo it was lying on.
+you pick up moves to the top and stays there, and the rest keep their relative
+order — so nothing drops back through the photo it was lying on.
+
+A cursor picks a photo by *settling* on it (`useHoverIntent`), and a finger by
+holding. Don't go back to `onPointerEnter`: a sweep fires it on every photo it
+crosses, a rising photo fires it on its neighbour under a still cursor, and on a
+phone it fires for every scroll that starts on the pile.
 
 Two things are easy to get wrong:
 

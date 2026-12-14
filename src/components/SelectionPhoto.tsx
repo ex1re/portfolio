@@ -127,7 +127,6 @@ export default function SelectionPhoto({
 
   function handlePointerDown(event: React.PointerEvent) {
     suppressClick.current = false
-    onActivate()
 
     if (event.pointerType === 'touch') {
       const native = event.nativeEvent
@@ -138,10 +137,14 @@ export default function SelectionPhoto({
         // A deliberate hold is not a tap, so it shouldn't open the project.
         suppressClick.current = true
         navigator.vibrate?.(12)
+        // Only now: a finger landing on the pile is usually there to scroll
+        // it, and lifting on contact shuffled the photos with every swipe.
+        onActivate()
         setPressing(true)
         arm(native)
       }, HOLD_MS)
     } else {
+      onActivate()
       arm(event.nativeEvent)
     }
   }
@@ -155,7 +158,8 @@ export default function SelectionPhoto({
 
   return (
     <motion.div
-      onPointerEnter={onActivate}
+      // How the pile knows which photo the cursor has settled on.
+      data-pile-index={index}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={endPress}
@@ -231,8 +235,13 @@ export default function SelectionPhoto({
         <PhotoImage photo={photo} loading={index < 4 ? 'eager' : 'lazy'}>
           {/* Fades and rises together over half a second, so the caption
               arrives with the photo lifting rather than blinking on ahead of
-              it. */}
-          <div className="absolute inset-x-0 bottom-0 translate-y-1 bg-gradient-to-t from-black/80 to-transparent px-3 pt-8 pb-2 opacity-0 transition duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">
+              it. Tied to the photo being up as well as under the cursor, or a
+              quick sweep would leave a trail of captions behind it. */}
+          <div
+            className={`absolute inset-x-0 bottom-0 translate-y-1 bg-gradient-to-t from-black/80 to-transparent px-3 pt-8 pb-2 opacity-0 transition duration-500 ease-out motion-reduce:transition-none ${
+              isActive ? 'group-hover:translate-y-0 group-hover:opacity-100' : ''
+            }`}
+          >
             <h2 className="text-sm text-neutral-100">{project.title}</h2>
             <span className="text-xs text-neutral-300">{project.year}</span>
           </div>
