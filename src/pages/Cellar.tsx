@@ -12,9 +12,9 @@ export default function Cellar() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="font-hand rounded-full border border-neutral-700 px-8 py-3 text-lg leading-5 text-neutral-100 transition-colors hover:border-neutral-100"
+          className="font-nav rounded-full border border-neutral-700 px-8 py-3 text-[15px] leading-5 text-neutral-100 transition-colors hover:border-neutral-100"
         >
-          visit the store <span className="font-sans text-sm not-italic">→</span>
+          visit the store <span className="font-sans text-sm">→</span>
         </motion.a>
       </section>
     </PageTransition>

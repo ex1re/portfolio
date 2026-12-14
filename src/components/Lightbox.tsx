@@ -262,10 +262,10 @@ export default function Lightbox({ photos, index, onClose, onNavigate }: Lightbo
           <button
             type="button"
             onClick={onClose}
-            className="font-hand absolute top-6 right-6 text-[17px] text-neutral-400 hover:text-neutral-100"
+            className="font-nav absolute top-6 right-6 text-[15px] text-neutral-400 hover:text-neutral-100"
             aria-label="Close"
           >
-            close <span className="font-sans text-sm not-italic">✕</span>
+            close <span className="font-sans text-sm">✕</span>
           </button>
 
           <button

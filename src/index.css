@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@1,400;1,500&family=Pinyon+Script&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@1,500&family=Pinyon+Script&family=Tenor+Sans&display=swap');
 @import "tailwindcss";
 
 /* Helvetica sets the tone for headings and body copy. It isn't a webfont — it's
@@ -59,14 +59,16 @@ body {
   font-family: 'Pinyon Script', cursive;
 }
 
-/* The site's second voice, beside Helvetica: the rooms in the nav, the few words
-   you press, and the poem. Baskerville was a writing master before he cut type,
-   and his italic keeps the pen's slope and its ball terminals — the same hand as
-   the logo, at a size it can be read.
+/* The nav and the few words you press. A plain upright sans, but one whose
+   strokes swell and thin a little, which is the thread back to the logo's pen
+   that Helvetica doesn't have. It comes in one weight only. */
+.font-nav {
+  font-family: 'Tenor Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
 
-   Italic is the only style loaded, so the class sets it. Medium, because the
-   hairlines thin out in light type on black. Figures stay in Helvetica: these
-   are old-style, and "11" reads as a Roman two. */
+/* The poem's, and only the poem's: an italic that keeps the slope and ball
+   terminals of the logo's roundhand. Menus were tried in it and read as too
+   ornate. Medium, because the hairlines thin out in light type on black. */
 .font-hand {
   font-family: 'Baskervville', Baskerville, 'Times New Roman', serif;
   font-style: italic;
